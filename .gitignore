@@ -1,0 +1,15 @@
+node_modules/
+.cache/
+dist/
+evidence/
+source/
+.netlify/
+.vercel/
+.env
+.env.*
+*.pem
+*.key
+*.log
+__pycache__/
+.DS_Store
+._*

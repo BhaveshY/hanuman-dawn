@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#172922">
+<title>Hanuman · Child of the Wind</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f372f'/%3E%3Cpath d='M13 18 Q2 50 32 58 Q62 50 51 18 Q35 27 32 38 Q28 26 13 18Z' fill='%23ffcb65'/%3E%3Ccircle cx='32' cy='18' r='8' fill='%23ee7b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="dawn.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body data-state="loading">
+<svg class="library" aria-hidden="true">
+<defs>
+ <linearGradient id="sun" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#fff3b9"/><stop offset=".44" stop-color="#ffdc8d"/><stop offset="1" stop-color="#dd9147"/></linearGradient>
+ <g id="petal"><path d="M32 54C22 45 21 32 32 18C43 32 42 45 32 54Z"/></g>
+ <symbol id="lotus" viewBox="0 0 64 64">
+ <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75">
+ <use href="#petal"/><path d="M32 54C15 51 10 39 12 23C20 26 24 31 25 36M32 54C49 51 54 39 52 23C44 26 40 31 39 36M32 54C18 59 6 50 2 37Q8 37 15 41M32 54C46 59 58 50 62 37Q56 37 49 41M14 54Q21 61 32 60Q43 61 50 54"/><circle cx="32" cy="8" r="3.3" fill="currentColor" stroke="none"/><path d="M22 18L18 10M42 18L46 10M32 43V31"/>
+ </g></symbol>
+ <symbol id="marut" viewBox="0 0 64 64">
+  <g transform="rotate(39 32 32)" fill="none" stroke="currentColor" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4v5m-6 2h12m-19 13c0-6 5-11 13-13 8 2 13 7 13 13s-6 12-13 12-13-6-13-12Zm13-13c-7 6-7 18 0 25 7-7 7-19 0-25M20 24h24M27 37h10m-7 2v17h4V39m-6 19h8"/></g>
+ </symbol>
+ <symbol id="wind" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 13H18A5 5 0 1 0 13 8M2 18H24A4 4 0 0 0 28 14M8 23H17A3 3 0 1 1 14 26"/></g></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6V18M16 6V18" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4L20 12L7 20Z"/></symbol>
+ <symbol id="jump" viewBox="0 0 32 32"><path d="M6 17L16 6L26 17M16 6V28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+ <symbol id="hand" viewBox="0 0 32 32"><path d="M6 19C1 14 6 12 9 16L11 18V8C11 4 14 4 14 8V13V5C14 2 18 2 18 5V13V6C18 3 22 3 22 6V14V10C22 6 26 7 26 11V19C26 30 15 32 10 25Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="letterH" viewBox="0 0 90 100"><path d="M2 8H38V10Q26 11 27 24L28 46Q43 42 62 46V22Q62 11 52 10V8H89V10Q77 11 77 22L76 77Q76 89 88 90V92H52V90Q62 88 62 79V52Q46 48 28 52V78Q28 90 39 90V92H2V90Q13 88 13 78L12 22Q12 11 2 10Z"/></symbol>
+ <symbol id="letterA" viewBox="0 0 93 100"><path d="M0 92V90Q10 89 16 76L47 4H49L80 76Q85 89 93 90V92H56L57 90Q68 89 63 77L44 28L24 79Q20 89 31 90V92Z"/><path d="M27 58Q41 55 58 58L60 64Q41 60 26 64Z"/><path d="M44 76L48 81L44 86L40 81Z"/></symbol>
+ <symbol id="letterN" viewBox="0 0 95 100"><path d="M1 8H24L73 68L72 22Q72 10 62 10V8H91V10Q80 11 80 22L79 95H76L19 26L21 78Q21 89 32 90V92H2V90Q12 89 12 78L13 22Q10 12 1 10Z"/></symbol>
+ <symbol id="wordmark" viewBox="0 0 643 108">
+ <g fill="url(#sun)" stroke-width="0">
+  <use href="#letterH" x="0" y="0" width="90" height="100"/><use href="#letterA" x="86" y="0" width="93" height="100"/><use href="#letterN" x="178" y="0" width="95" height="100"/>
+  <path d="M272 8H307V10Q297 10 297 21V61Q297 88 318 88Q343 88 343 61V21Q343 11 333 10V8H362V10Q351 11 351 21V60Q351 96 317 96Q282 96 282 60V21Q282 11 272 10Z"/>
+  <path d="M361 92V90Q371 89 372 77L380 6H382L416 72L448 6H451L458 77Q459 90 469 90V92H435V90Q444 89 443 80L439 35L411 95H409L381 36L379 77Q378 90 388 90V92Z"/>
+  <use href="#letterA" x="462" y="0" width="93" height="100"/><use href="#letterN" x="551" y="0" width="92" height="100"/>
+ </g></symbol>
+</defs>
+</svg>
+<canvas id="world" aria-label="Child of the Wind, a third-person adventure" tabindex="0"></canvas>
+<div id="load"><div><svg><use href="#lotus"/></svg><h2>Child of the Wind</h2><div class="track"><i id="progress"></i></div><p id="phase" role="status">Gathering light</p></div></div>
+<main id="title" hidden>
+ <div id="cover">
+ <div class="etch"><i></i><svg><use href="#lotus"/></svg><i></i></div>
+ <h1 aria-label="Hanuman"><svg viewBox="0 0 643 108"><use href="#wordmark"/></svg></h1>
+ <h2>Child of the Wind</h2>
+ <div class="volume"><i></i><span>Chapter I</span><i></i></div>
+ <div class="choices">
+  <button class="begin" id="start"><span class="sunbtn"><svg><use href="#play"/></svg></span><span id="beginText">Begin</span></button>
+  <div class="secondary"><button id="restart" hidden>Start over</button><button id="readTitle" hidden>Kathā</button><button id="options">Settings</button><button id="about">Credits</button></div>
+ </div>
+ </div>
+ <div class="soundfoot"><svg><use href="#audio"/></svg><span>Headphones recommended</span></div>
+</main>
+<section id="hud" hidden>
+ <canvas id="bearings" width="432" height="284" aria-label="Minimap. White is Hanuman, gold leads to the objective. Red marks danger." hidden></canvas>
+ <button id="omit" type="button" aria-label="Skip the story" aria-keyshortcuts="Space Enter" hidden>Skip <kbd id="omitKey">Space</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5v14l11-7zM17 5h2v14h-2z"/></svg></button>
+ <div id="goal">
+  <svg><use href="#lotus"/></svg>
+  <div><p id="goalTitle"></p><span id="tally"></span><span id="pulses" hidden><i></i><b aria-hidden="true"><em></em><em></em><em></em><em></em></b><small aria-hidden="true"><em></em><em></em><em></em></small></span></div>
+ </div>
+ <div id="chapter" hidden><span id="roman"></span><h2 id="area"></h2></div>
+ <div id="journal" hidden><small id="found"></small><span id="secret"></span></div>
+ <button id="stop" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+ <button id="restoreSound" type="button" hidden><svg aria-hidden="true"><use href="#audio"/></svg>Enable sound</button>
+ <div id="follow" hidden><div id="arrow" hidden>➤</div><svg viewBox="0 0 30 40"><path fill="#fff5bb" d="M15 38C15 20 24 26 28 3C14 15 3 4 2 20Q2 28 11 29C6 22 11 19 15 17Q9 25 15 38Z"/><circle cx="15" cy="38" r="1.5" fill="#ffb745"/></svg></div>
+ <div id="speech" hidden><small id="speaker"></small><span id="words"></span></div>
+ <div id="cue" hidden><kbd id="key"></kbd><span id="hint"></span></div>
+ <div id="listen" hidden><kbd></kbd> Listen to the wind</div>
+ <div id="pads"><div id="stick"><i></i></div>
+  <button data-pad="call" aria-label="Ask the wind"><svg><use href="#wind"/></svg></button>
+  <button id="invoke" data-pad="strike" aria-label="Strike with the gada. Hold to gather wind. Strike after four clean hits to leap." hidden><svg><use href="#marut"/></svg></button>
+  <button data-pad="grab" aria-label="Reach"><svg><use href="#hand"/></svg></button>
+  <button data-pad="jump" aria-label="Jump"><svg><use href="#jump"/></svg></button>
+ </div>
+</section>
+<button id="stopCheck" hidden>Stop check</button>
+<section id="menu" hidden aria-modal="true" role="dialog" aria-label="Pause and settings">
+ <div class="panel">
+  <section id="mainMenu" hidden>
+   <div class="mini"><svg><use href="#lotus"/></svg><span>Chapter I</span></div>
+   <h2 id="menuTitle">Anjana’s Grove</h2>
+   <p id="savedAt"></p>
+   <div class="list">
+    <button id="resume">Resume <em>›</em></button>
+    <button id="fromSave">Return to last resting place</button>
+    <button id="resetWind">Let the wind catch me</button>
+    <button id="read">Kathā <span id="shelf"></span></button>
+    <button id="how">Controls</button>
+    <button id="settings">Sound &amp; picture</button>
+    <button id="leave">Title screen</button>
+   </div>
+  </section>
+  <section id="katha" aria-label="Kathā, stories on the wind" hidden>
+   <header>
+    <button class="back" id="kathaBack"><svg viewBox="0 0 24 24"><path d="M22 12H3M11 4L3 12L11 20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Back</button>
+    <div><svg><use href="#lotus"/></svg> Kathā</div><span id="leafCount"></span>
+   </header>
+   <div class="spread">
+    <div class="leafArt">
+     <figure id="painting"></figure>
+     <div id="unfound" hidden>
+      <svg viewBox="0 0 160 228" aria-hidden="true">
+       <g stroke="currentColor" stroke-linecap="round" fill="none">
+        <path d="M33 210C56 171 105 85 109 62M61 159C44 132 34 85 77 48Q97 31 123 26C132 54 143 84 128 111L117 124L121 110Q111 149 61 159Z" stroke-width="1.75"/>
+        <path d="M79 119C56 90 83 63 108 49Q126 98 79 119Z M85 105C71 92 91 71 106 64Q113 87 85 105Z M63 153L49 105M68 143L53 79M72 138L60 71M76 128L67 66M65 156Q106 144 116 118M65 149Q100 135 118 106M70 140Q105 126 116 101M75 132Q101 121 111 104"/>
+       </g>
+      </svg>
+     </div>
+    </div>
+    <article>
+     <div class="leafLabel" id="leafAct"></div>
+     <h2 id="folioTitle" aria-live="polite"></h2>
+     <div id="clue"></div>
+     <dl id="tale"></dl>
+     <button id="tell"><span><svg><use id="tellMark" href="#play"/></svg></span><b id="tellText">Listen</b></button>
+    </article>
+   </div>
+   <nav aria-label="Change the story">
+    <button id="earlier" aria-label="Previous story">‹</button><div id="leaves"></div><button id="later" aria-label="Next story">›</button>
+   </nav>
+  </section>
+  <section id="howMenu" hidden>
+   <div class="mini"><svg><use href="#wind"/></svg> Moving through the forest</div><h2>Controls</h2>
+   <div id="controls"></div>
+   <button class="back">Back</button>
+  </section>
+  <section id="mixMenu" hidden>
+   <div class="mini"><svg><use href="#audio"/></svg> Settings</div><h2>Sound &amp; picture</h2>
+   <div id="sliders">
+    <label>Master <input type="range" min="0" max="1" step=".01" id="volume"></label>
+    <div id="audioCheck">
+     <label><input id="muted" type="checkbox"> Mute</label>
+     <button id="testSound" type="button"><svg aria-hidden="true"><use href="#audio"/></svg><span id="testLabel" aria-live="polite">Test sound</span></button>
+    </div>
+    <label>Voices <input type="range" min="0" max="1" step=".01" id="voices"></label>
+    <label>Music <input type="range" min="0" max="1" step=".01" id="music"></label>
+    <label>Forest &amp; river <input type="range" min="0" max="1" step=".01" id="ambient"></label>
+    <label>Effects <input type="range" min="0" max="1" step=".01" id="effects"></label>
+    <label>Camera speed <input type="range" min=".25" max="2.5" step=".05" id="sensitivity"></label>
+    <label>Camera distance<select id="distance"><option value="1">Close</option><option value="1.235" selected>Medium</option><option value="1.505">Wide</option></select></label>
+    <label>Render resolution<select id="resolution"><option value="1.3333333333333333">Ultra · 1440p</option><option value="1">Full HD · 1080p</option><option value="0.84">84%</option><option value="0.75">75% · 810p</option><option value="0.68">68%</option></select></label>
+    <div class="ticks">
+     <label><input id="subtitles" type="checkbox"> Subtitles</label>
+     <label><input id="followCam" type="checkbox"> Camera assist</label><label><input id="motion" type="checkbox"> Camera motion</label>
+     <label><input id="invert" type="checkbox"> Invert look</label><label><input id="hints" type="checkbox"> Guide leaves</label>
+     <label><input id="minimap" type="checkbox"> Minimap</label>
+    </div>
+   </div>
+   <p id="pace" hidden></p>
+   <button id="checkScene" hidden>Check this view · 26 s</button>
+   <p id="sceneReport" hidden aria-live="polite"></p>
+   <button class="back">Done</button>
+  </section>
+  <section id="credits" hidden>
+   <div class="mini"><svg><use href="#lotus"/></svg> Chapter I</div><h2>Child of the Wind</h2>
+   <div class="credits">
+    <p>A new telling of Bal Hanuman’s childhood, set in Anjana’s forest.</p>
+    <p>Original score with instruments from Versilian Studios and devotional recordings by afleetingspeck and Wilfredor.</p>
+    <p>Body and animal art adapted from <i>Hanuman, Heart of the Wind</i>. Scanned materials courtesy of Poly Haven and ambientCG.</p>
+    <a target="_blank" rel="noopener" href="CREDITS.md">Full credits and licences ↗</a>
+   </div>
+   <button class="back">Back</button>
+  </section>
+  <section id="phoneNotice" hidden>
+   <svg aria-hidden="true"><use href="#lotus"/></svg>
+   <h2 id="phoneTitle">Best played on a desktop</h2>
+   <p>Busy scenes may run less smoothly on a phone. You can adjust the resolution in Settings.</p>
+   <button class="begin" id="playOnPhone"><span class="sunbtn"><svg aria-hidden="true"><use href="#play"/></svg></span>Play on this phone</button>
+   <button class="back">Back to title</button>
+  </section>
+  <section id="confirm" hidden>
+   <h2>Back to the grove?</h2><p>You’ll start at home again. Your illustrated stories will stay in Kathā.</p>
+   <div class="list"><button class="back">Keep my place</button><button id="fresh">Begin again</button></div>
+  </section>
+ </div>
+</section>
+<section id="ending" hidden>
+ <div><div class="etch"><i></i><svg><use href="#lotus"/></svg><i></i></div><span class="overline">Chapter I complete</span>
+ <h2>Child of the Wind</h2><p id="finalCount"></p>
+ <div class="secondary"><button id="crown"><svg><use href="#play"/></svg>Return to sunrise</button><button id="readEnd">Kathā</button><button id="creditsEnd">Credits</button><button id="titleEnd">Title screen</button></div>
+ </div>
+</section>
+<div id="error" role="alert" hidden><h2>The forest couldn’t open.</h2><p id="errorMessage"></p><button id="reload">Reload</button></div>
+<script type="module" src="src/main.js"></script>
+</body></html>

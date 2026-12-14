@@ -1,0 +1,28 @@
+{
+  "name": "hanuman-dawn",
+  "description": "Child of the Wind · a playable film in three movements",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "build": "node tools/build.mjs",
+    "relight": "node tools/relight.mjs",
+    "e2e": "python3 tools/dawn-seat.py --browser node tools/release.mjs",
+    "preview": "node tools/server.mjs dist",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "playtest": "python3 tools/dawn-seat.py --browser node tools/playtest.mjs",
+    "lint": "eslint src tools tests"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "draco3dgltf": "^1.5.9",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "playwright": "1.65.1",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}

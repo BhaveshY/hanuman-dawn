@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.silk binary
+*.shade binary
+*.wasm binary
+*.glb binary
+*.mp3 binary
+*.webp binary
+*.jpg binary
+*.woff2 binary
